@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /test-contact.html
+Disallow: /tweets-improved.html
+Sitemap: https://vvscode.net/sitemap.xml
