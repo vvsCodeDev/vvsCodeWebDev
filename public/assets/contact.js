@@ -25,7 +25,7 @@
       input.value = input.value.trim();
     }
     if (!form.reportValidity()) {
-      show("Please complete all required fields with a valid email address.", "error");
+      show("Please complete all required fields with a valid email address", "error");
       return;
     }
     const values = new FormData(form);
@@ -46,17 +46,17 @@
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true) {
-        if (response.status === 429) throw new Error("Too many submissions. Please wait a few minutes before trying again.");
-        if (response.status === 400) throw new Error("Please check your details and try again.");
-        throw new Error("We couldn't confirm receipt of your message. Please try again later or email info@vvscode.net.");
+        if (response.status === 429) throw new Error("Too many submissions — please wait a few minutes before trying again");
+        if (response.status === 400) throw new Error("Please check your details and try again");
+        throw new Error("We couldn't confirm receipt of your message — please try again later or email info@vvscode.net");
       }
       form.reset();
-      show("Thank you. Your message has been received by vvsCode.", "success", true);
+      show("Thank you — Your message has been received by vvsCode", "success", true);
     } catch (error) {
       const message = error.name === "AbortError"
-        ? "The request timed out before receipt could be confirmed. Your message is still here; please try again later."
+        ? "The request timed out before receipt could be confirmed — your message is still here, please try again later"
         : error instanceof TypeError
-          ? "We couldn't connect. Check your connection and try again. Your message is still here."
+          ? "We couldn't connect — check your connection and try again; your message is still here"
           : error.message;
       show(message, "error", true);
     } finally {

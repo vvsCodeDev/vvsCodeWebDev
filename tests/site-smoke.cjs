@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
  if(url.pathname.endsWith('/')) p=path.join(p,'index.html');
  try{let body=fs.readFileSync(p);res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(body)}catch{res.writeHead(404);res.end('Not found')}
 });
-const paths=['/','/demos/','/demos/sav-adventure/','/demos/shorescore/','/services/','/about/','/contact/','/tweets.html',...fs.readdirSync(path.join(root,'services')).filter(x=>x.endsWith('.html')&&x!=='index.html').map(x=>'/services/'+x)];
+const paths=['/','/demos/','/demos/sav-adventure/','/demos/shorescore/','/services/','/about/','/contact/','/updates/',...fs.readdirSync(path.join(root,'services')).filter(x=>x.endsWith('.html')&&x!=='index.html').map(x=>'/services/'+x)];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,headless:true}); const errors=[];
 for(const width of [390,768,1440]){
  const page=await browser.newPage({viewport:{width,height:900}});page.on('pageerror',e=>errors.push(e.message));
@@ -16,10 +16,10 @@ for(const width of [390,768,1440]){
   const response=await page.goto(origin+route);assert.equal(response.status(),200,route);
   await page.locator('img').evaluateAll(imgs=>{for(const img of imgs)img.loading='eager'});
   await page.waitForFunction(()=>Array.from(document.images).every(i=>i.complete));
-  const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>window.innerWidth+1,images:Array.from(document.images).filter(x=>!x.naturalWidth).map(x=>x.src),heads:document.querySelectorAll('h1').length,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(x=>x.startsWith('/')&&!x.startsWith('//'))}));
-  if(result.overflow||result.images.length||result.heads!==1)errors.push({route,width,...result});
+  const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>window.innerWidth+1,images:Array.from(document.images).filter(x=>!x.naturalWidth).map(x=>x.src),heads:document.querySelectorAll('h1').length,terminalPeriods:document.body.innerText.match(/\.(?=\s|$)/g)||[],twitterLinks:[...document.querySelectorAll('a[href]')].filter(a=>/twitter\.com|\/tweets\.html|x\.com\//i.test(a.href)).length,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(x=>x.startsWith('/')&&!x.startsWith('//'))}));
+  if(result.overflow||result.images.length||result.heads!==1||result.terminalPeriods.length||result.twitterLinks)errors.push({route,width,...result});
   for(const link of result.links){const target=link.split('#')[0];const p=path.join(root,target.endsWith('/')?target+'index.html':target);if(!fs.existsSync(p))errors.push({route,link})}
-  if(width===1440 && ['/','/demos/','/contact/','/services/mobileappdev.html','/services/appmanagement.html','/demos/shorescore/'].includes(route))await page.screenshot({path:path.join(artifacts,'desktop-'+(route.split('/').filter(Boolean).join('-')||'home').replace('.html','')+'.png'),fullPage:true});
+  if(width===1440 && ['/','/demos/','/contact/','/updates/','/services/mobileappdev.html','/services/appmanagement.html','/demos/shorescore/'].includes(route))await page.screenshot({path:path.join(artifacts,'desktop-'+(route.split('/').filter(Boolean).join('-')||'home').replace('.html','')+'.png'),fullPage:true});
   if(width===390 && route==='/')await page.screenshot({path:path.join(artifacts,'mobile-home.png'),fullPage:true});
  }
  await page.close();

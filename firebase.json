@@ -43,6 +43,13 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/tweets.html",
+        "destination": "/updates/",
+        "type": 301
+      }
     ]
   },
   "firestore": {

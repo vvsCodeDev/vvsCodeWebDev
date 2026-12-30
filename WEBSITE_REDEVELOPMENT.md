@@ -4,12 +4,12 @@ The corporate website is a multi-page, static HTML/CSS website, not a single-pag
 - `public/index.html`: home, demos, services, about and contact anchors retained.
 - `public/demos/`: showcase catalog and individual SAV Adventure and ShoreScore detail pages.
 - `public/services/`: service catalog and all existing service detail URL paths (including productownership).
-- `public/about/`, `public/contact/`, `public/tweets.html`: shareable pages.
+- `public/about/`, `public/contact/`, `public/updates/`: shareable pages including public product and release notes.
 - `public/assets/site.css`: common responsive styling; legacy service content uses compatibility CSS for existing W3 markup.
 - `public/assets/contact.js`: accessible form UX and submission to the existing Cloud Functions endpoint.
 - `functions/src/index.ts`: validation, rate limiting and durable Firestore writes; async SendGrid notification.
 - `firestore.rules`: denies client reads/writes for contact and rate-limit collections; functions use the Admin SDK.
-No changes to SAV Adventure or ShoreScore source, live demos, domain settings, or product data. Existing imagery and service text were retained; the brand typography and layout are updated, and About spelling/punctuation is corrected. The old Twitter widget test is archived at `docs/legacy-tweets-testing.html`; its public route now provides professional social navigation without unreliable embeds. Existing placeholder/diagnostic source remains in Git; diagnostic files are excluded from Hosting. 
+No changes to SAV Adventure or ShoreScore source, live demos, domain settings, or product data. Existing imagery and service text were retained; the brand typography and layout are updated, and About spelling/punctuation is corrected. The old Twitter widget test is archived at `docs/legacy-tweets-testing.html`; the public Tweets page and social links are removed. The historical URL redirects to the first-party Updates page, reserved for product announcements and release notes. Headings, taglines, marketing copy, and form labels use the requested no-terminal-period style; functional punctuation is preserved. Existing placeholder/diagnostic source remains in Git; diagnostic files are excluded from Hosting. 
 ShoreScore's screenshot is an authentic captured prototype view. Its pictured metrics and conditions are explicitly labeled illustrative; the original shoreline artwork remains available in the repository. SAV Adventure's actual existing opening screenshot is retained.
 
 ## Verification
