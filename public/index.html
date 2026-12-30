@@ -17,6 +17,7 @@
     <!-- Float links to the right. Hide them on small screens -->
     <div class="w3-right w3-hide-small">
       <a href="#services" class="w3-bar-item w3-button">Services</a>
+      <a href="#demos" class="w3-bar-item w3-button">Demos</a>
       <a href="tweets.html" class="w3-bar-item w3-button">Tweets</a>
       <a href="#about" class="w3-bar-item w3-button">About</a>
       <a href="#contact" class="w3-bar-item w3-button">Contact</a>
@@ -35,6 +36,36 @@
 <!-- Page content -->
 <div class="main-container" style="margin: 0 auto; max-width: 1400px; text-align: center;">
 <div class="w3-center" style="max-width: 1600px;">
+
+  <!-- Interactive showcase -->
+  <section id="demos" aria-labelledby="demo-section-title" style="margin: 28px 16px 0; scroll-margin-top: 80px; padding: clamp(20px, 4vw, 44px); color: #f3f1eb; background: #191a18; border-radius: 8px;">
+    <h2 id="demo-section-title" style="text-align: left; margin: 0 0 30px; font-size: 24px; font-weight: bold;">Demos</h2>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: left; gap: 28px;">
+      <div style="flex: 1 1 280px; max-width: 560px;">
+        <p style="color: #e0a15e; font-size: 12px; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; margin: 0;">Live &middot; Web beta</p>
+        <h2 id="sav-showcase-title" style="font-size: clamp(32px, 4vw, 56px); line-height: 1.06; font-weight: bold; margin: 12px 0;">SAV <span style="color: #e0a15e;">Adventure</span></h2>
+        <p style="color: #c8c2b5; line-height: 1.7;">Experience real-time 3D vehicle customization, Southern California driving destinations and cross-platform development in a playable web beta built by vvsCode.</p>
+        <a href="/demos/sav-adventure/" style="display: inline-block; background: #e0a15e; color: #191a18; padding: 13px 20px; border-radius: 4px; font-weight: bold; text-decoration: none;">Explore the demo &#8599;</a>
+      </div>
+      <a href="/demos/sav-adventure/" aria-label="Explore SAV Adventure" style="flex: 1 1 340px; max-width: 600px;">
+        <img src="/demos/sav-adventure/adventure-menu.jpg" alt="SAV Adventure live web beta opening screen" width="1363" height="936" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #73654f;">
+      </a>
+    </div>
+    <article aria-labelledby="shorescore-title" style="margin-top: 32px; padding-top: 32px; border-top: 1px solid #48483e; text-align: left; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px;">
+      <div style="flex: 1 1 280px; max-width: 560px;">
+        <p style="color: #c8c2b5; font-size: 12px; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; margin: 0;">Live demo coming soon</p>
+        <h3 id="shorescore-title" style="font-size: clamp(32px, 4vw, 56px); line-height: 1.06; margin: 12px 0; font-weight: bold;"><a href="/demos/shorescore/" style="text-decoration: none;">Shore<span style="color: #69b9ee;">Score</span></a></h3>
+        <p style="color: #c8c2b5; line-height: 1.7;">Discover the beaches of Southern California.</p>
+        <a href="/demos/shorescore/" style="display: inline-block; background: #69b9ee; color: #14202c; padding: 13px 20px; border-radius: 4px; font-weight: bold; text-decoration: none;">Explore ShoreScore &#8599;</a>
+      </div>
+      <figure style="flex: 1 1 340px; max-width: 600px; margin: 0;">
+        <a href="/demos/shorescore/" aria-label="Learn about ShoreScore">
+          <img src="/demos/shorescore/landing-screen.jpg" alt="ShoreScore landing screen showing Find Your Perfect Beach over the California coast and the conditions ticker" width="1348" height="820" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #54788b;">
+        </a>
+        <figcaption style="color: #c8c2b5; font-size: 11px; margin-top: 8px; text-align: right;">Product interface preview &middot; figures shown are not verified live data</figcaption>
+      </figure>
+    </article>
+  </section>
 
   <!-- Services Section -->
   <div class="w3-container w3-padding-32 w3-center" id="services">
@@ -197,3 +228,4 @@
 <script src="app.js" defer></script>
 </body>
 </html>
+
