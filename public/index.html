@@ -1,227 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
-<title>vvsCode: Flawless Apps</title>
-<link rel="stylesheet" href="w3.css">
-<link rel="icon" href="favicon.ico" />
+<meta name="description" content="vvsCode builds high-impact mobile and web applications, interactive 3D experiences, and AI-powered products. Explore our demos and development services.">
+<meta name="theme-color" content="#111e31">
+<meta property="og:title" content="vvsCode | Flawless Apps">
+<meta property="og:description" content="vvsCode builds high-impact mobile and web applications, interactive 3D experiences, and AI-powered products. Explore our demos and development services.">
+<meta property="og:image" content="https://vvscode.net/images/wireframe.jpg">
+<meta property="og:url" content="https://vvscode.net/">
+<link rel="canonical" href="https://vvscode.net/">
+<link rel="icon" href="/favicon.ico">
+<title>vvsCode | Flawless Apps</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/contact.js" defer></script>
 </head>
-
-<body>
-<!-- Navbar (sit on top) -->
-<div class="w3-top">
-  <div class="w3-bar w3-white w3-wide w3-padding w3-card">
-    <a href="#home" class="w3-bar-item w3-button"><b>vvsCode</b> Flawless Apps</a>
-    <!-- Float links to the right. Hide them on small screens -->
-    <div class="w3-right w3-hide-small">
-      <a href="#services" class="w3-bar-item w3-button">Services</a>
-      <a href="#demos" class="w3-bar-item w3-button">Demos</a>
-      <a href="tweets.html" class="w3-bar-item w3-button">Tweets</a>
-      <a href="#about" class="w3-bar-item w3-button">About</a>
-      <a href="#contact" class="w3-bar-item w3-button">Contact</a>
-    </div>
-  </div>
-</div>
-
-<!-- Header -->
-<header class="w3-display-container w3-content w3-wide" style="max-width:1500px;" id="home">
-  <img class="w3-image" src="/images/wireframe.jpg" alt="Wireframe" width="1500" height="800">
-  <div class="w3-display-middle w3-margin-top w3-center">
-    <h1 class="w3-xxlarge w3-text-white"><span class="w3-padding w3-black w3-opacity-min"><b>vvsCode: Flawless Apps</b></span></h1>
-  </div>
-</header>
-
-<!-- Page content -->
-<div class="main-container" style="margin: 0 auto; max-width: 1400px; text-align: center;">
-<div class="w3-center" style="max-width: 1600px;">
-
-  <!-- Interactive showcase -->
-  <section id="demos" aria-labelledby="demo-section-title" style="margin: 28px 16px 0; scroll-margin-top: 80px; padding: clamp(20px, 4vw, 44px); color: #f3f1eb; background: #191a18; border-radius: 8px;">
-    <h2 id="demo-section-title" style="text-align: left; margin: 0 0 30px; font-size: 24px; font-weight: bold;">Demos</h2>
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: left; gap: 28px;">
-      <div style="flex: 1 1 280px; max-width: 560px;">
-        <p style="color: #e0a15e; font-size: 12px; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; margin: 0;">Live &middot; Web beta</p>
-        <h2 id="sav-showcase-title" style="font-size: clamp(32px, 4vw, 56px); line-height: 1.06; font-weight: bold; margin: 12px 0;">SAV <span style="color: #e0a15e;">Adventure</span></h2>
-        <p style="color: #c8c2b5; line-height: 1.7;">Experience real-time 3D vehicle customization, Southern California driving destinations and cross-platform development in a playable web beta built by vvsCode.</p>
-        <a href="/demos/sav-adventure/" style="display: inline-block; background: #e0a15e; color: #191a18; padding: 13px 20px; border-radius: 4px; font-weight: bold; text-decoration: none;">Explore the demo &#8599;</a>
-      </div>
-      <a href="/demos/sav-adventure/" aria-label="Explore SAV Adventure" style="flex: 1 1 340px; max-width: 600px;">
-        <img src="/demos/sav-adventure/adventure-menu.jpg" alt="SAV Adventure live web beta opening screen" width="1363" height="936" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #73654f;">
-      </a>
-    </div>
-    <article aria-labelledby="shorescore-title" style="margin-top: 32px; padding-top: 32px; border-top: 1px solid #48483e; text-align: left; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px;">
-      <div style="flex: 1 1 280px; max-width: 560px;">
-        <p style="color: #c8c2b5; font-size: 12px; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; margin: 0;">Coming soon</p>
-        <h3 id="shorescore-title" style="font-size: clamp(32px, 4vw, 56px); line-height: 1.06; margin: 12px 0; font-weight: bold;">Shore<span style="color: #69b9ee;">Score</span></h3>
-        <p style="color: #c8c2b5; line-height: 1.7;">Discover the beaches of Southern California.</p>
-      </div>
-      <div style="flex: 1 1 340px; max-width: 600px;">
-        <img src="/demos/shorescore/shoreline.jpg" alt="ShoreScore coastal hero artwork showing the Southern California shoreline" width="1920" height="1080" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #54788b;">
-      </div>
-    </article>
-  </section>
-
-  <!-- Services Section -->
-  <div class="w3-container w3-padding-32 w3-center" id="services">
-    <h2 class="w3-border-bottom w3-border-light-grey w3-padding-16">Services</h2>
-  </div>
-
-  <div style="display: flex; flex-direction: row; justify-content: center; padding: 10px; flex-wrap: wrap">
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/mobileappdev.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Mobile App Development</div>
-          <img src="/images/testing.jpg" alt="Mobile App Development" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/webappdev.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Web App Development</div>
-          <img src="/images/webdev.jpg" alt="Web App Development" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/featuredev.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Feature Development</div>
-          <img src="/images/demo.jpg" alt="Feature Development" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/productizedai.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Productized AI</div>
-          <img src="/images/architect.jpeg" alt="Productized AI" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-  </div>  
-  
-  <div style="display: flex; flex-direction: row; justify-content: center; padding: 10px; flex-wrap: wrap;">
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/greenfieldconsulting.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Green Field Consulting</div>
-          <img src="/images/field2.jpg" alt="Green Field Consulting" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/technicaldocs.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Technical Documentation</div>
-          <img src="/images/documentation.jpg" alt="Technical Documentation" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/productmanagement.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Product Management</div>
-          <img src="/images/project.jpg" alt="Product Management" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/cybersecurity.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Cybersecurity</div>
-          <img src="/images/code.jpg" alt="Cybersecurity" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-  </div>  
-
-  <!-- Post-Launch App Management Service - Centered on separate row -->
-  <div style="display: flex; justify-content: center; padding: 20px;">
-    <div style="display: flex; flex-direction: column; padding: 10px;">
-      <a href="services/appmanagement.html" style="text-decoration: none; color: inherit;">
-        <div class="w3-display-container">
-          <div class="w3-display-topleft w3-black w3-padding">Post-Launch App Management</div>
-          <img src="/images/techpartner.jpg" alt="Post-Launch App Management" style="width: 300px; height: 200px; object-fit: cover; cursor: pointer;">
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <!-- About Section -->
-  <div class="w3-container w3-padding-32 w3-center" id="about" style="text-align:center">
-    <h2 class="w3-border-bottom w3-border-light-grey w3-padding-16">About</h2>
-    <div class="about-content" style="max-width: 800px; margin: auto; padding-bottom: 10px; text-align: left;">
-      <p>
-        vvsCode is a Mobile and Web App development firm specializing in high-impact, robust Android and iOS applications. Our solutions are powered by Firebase and Supabse backends, providing secure and scalable data management & authentication. We utilize an array of AI dev tools and agentic advisors to accelerate and refine our development efforts
-      </p> 
-      <p>
-        We follow Scrum Agile methodology, complemented by Kanban practices to foster team clarity, boost developer satisfaction, and minimize costly turnover. Leveraging industry-standard product management tools like Jira and Confluence, vvsCode ensures stakeholder alignment with a shared vision enabling efficient and budget-conscious delivery
-      </p>
-      <p>
-        For more details and to explore how vvsCode solutions can help you integrate cutting-edge technology with confidence and elevate your business, reach out to us today
-      </p>
-    </div>
-  </div>
-
-
-  <div class="w3-center">
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <img src="/images/jrc_about.jpg" alt="Justin Calhoun" style="width:120px; object-fit: cover;">
-      <h3 style="margin-bottom: 2px;">Justin Calhoun</h3>
-      <p style="color: grey; margin-top: 0;">Founder</p>
-    </div>
-  </div>
-
-
-  <!-- Contact Section -->
-  <div class="w3-container w3-padding-32 w3-center" id="contact">
-    <h2 class="w3-border-bottom w3-border-light-grey w3-padding-16">Contact</h2>
-    <p>Lets get in touch and talk about your next project</p>
-    <div>
-      <div id="alertMessage" class="alert" style="display: none;"></div>
-      <form id="contactForm">
-        <input class="input-form" type="text" placeholder="Name" required name="name" id="name">
-        <input class="input-form" type="text" placeholder="Email" required name="email" id="email">
-        <input class="input-form" type="text" placeholder="Subject" required name="subject" id="subject">
-        <textarea class="input-form" type="text" placeholder="Message" required name="message" id="message" rows="5"></textarea>
-        <!-- Honeypot field - hidden from users but visible to bots -->
-        <input type="text" name="hp" id="hp" style="display: none;" tabindex="-1" autocomplete="off">
-        <div>
-          <button class="w3-button w3-black w3-section" type="submit" id="submitBtn">
-            <i class="fa fa-paper-plane"></i> SEND MESSAGE
-          </button>
-        </div>
-      </form> 
-    </div>
-  </div>
-  
-  <!-- Image of location/map -->
-  <div class="w3-container">
-    <img src="/images/westcoast.jpg" class="w3-image" style="width:100%">
-  </div>
-
-
-  <!-- End page content -->
-</div>
-</div>
-
-
-<!-- Footer -->
-<footer class="w3-center w3-black w3-padding-16">
-  <div class="container">
-    <div class="copyright">
-      &copy; Copyright <strong>vvsCode</strong>
-    </div>
-    <div class="credits">
-        All Rights Reserved
-    </div>
-  </div></footer>
-
-<script src="https://www.gstatic.com/firebasejs/4.3.0/firebase.js"></script>
-<script src="app.js" defer></script>
+<body class=""><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-wrap"><a class="brand" href="/" aria-label="vvsCode home"><strong>vvs<span>Code</span></strong><small>Flawless Apps</small></a><nav aria-label="Main navigation"><a href="/demos/">Demos</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/tweets.html">Updates</a><a class="nav-cta" href="/contact/">Let's talk <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main"><section class="home-hero" id="home"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">vvsCode · Product development studio</p><h1>Flawless apps.<br><span>Built to evolve.</span></h1><p class="lead">We design and develop robust mobile and web applications, real-time 3D experiences, and AI-powered products.</p><div class="actions"><a class="button primary" href="/demos/">Explore our demos<span aria-hidden="true"> ↗</span></a><a class="button outline" href="/contact/">Discuss your project<span aria-hidden="true"> ↗</span></a></div></div><figure class="hero-visual"><img src="/images/wireframe.jpg" alt="Original vvsCode wireframe design photograph" width="1500" height="800" fetchpriority="high"><figcaption>From concept to product</figcaption></figure></div></section>
+<div class="proof-strip"><div class="wrap"><span>Mobile &amp; web</span><span>Real-time 3D</span><span>AI-enabled products</span><span>Product strategy</span></div></div>
+<section class="section demos-section" id="demos"><div class="wrap"><div class="section-heading"><h2>See what we build</h2><p>Explore our interactive product demonstrations.</p></div><div class="demo-grid">
+<article class="demo-card sav-card"><a class="demo-image" href="/demos/sav-adventure/" aria-label="Explore SAV Adventure"><img src="/demos/sav-adventure/adventure-menu.jpg" width="1363" height="936" alt="Actual SAV Adventure beta opening screen" loading="lazy"></a><div class="demo-copy"><p class="status live"><span></span>Live · Web beta</p><h3><a href="/demos/sav-adventure/">SAV Adventure</a></h3><p>Experience real-time 3D vehicle customization, Southern California driving destinations and cross-platform development in a playable web beta built by vvsCode.</p><div class="actions"><a class="button outline" href="/demos/sav-adventure/">Explore the demo<span aria-hidden="true"> ↗</span></a><a class="button primary" href="https://sav-adventure.vvscode.net/">Play now<span aria-hidden="true"> ↗</span></a></div></div></article>
+<article class="demo-card shore-card"><a class="demo-image" href="/demos/shorescore/" aria-label="Explore ShoreScore"><img src="/demos/shorescore/preview.jpg" width="1363" height="936" alt="ShoreScore prototype screen with Find Your Perfect Beach headline and sample conditions ticker" loading="lazy"></a><div class="demo-copy"><p class="status upcoming"><span></span>Coming soon</p><h3><a href="/demos/shorescore/">ShoreScore</a></h3><p>Discover the beaches of Southern California. Find your perfect beach with a more informed view of coastal conditions.</p><p class="image-note">Prototype screenshot · illustrative data</p><div class="actions"><a class="button outline" href="/demos/shorescore/">Explore ShoreScore<span aria-hidden="true"> ↗</span></a></div></div></article>
+</div></div></section>
+<section class="section light-section" id="services"><div class="wrap"><div class="section-heading"><h2>Development services</h2><p>From first idea to ongoing product growth.</p></div><div class="service-grid"><a class="service-card" href="/services/mobileappdev.html"><img src="/images/testing.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Mobile App Development</h3><p>Robust iOS, Android and cross-platform experiences.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/webappdev.html"><img src="/images/webdev.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Web App Development</h3><p>Fast, accessible and scalable web applications.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/featuredev.html"><img src="/images/demo.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Feature Development</h3><p>Extend existing products with purposeful new capabilities.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/productizedai.html"><img src="/images/architect.jpeg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Productized AI</h3><p>Turn AI capabilities into practical product experiences.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/greenfieldconsulting.html"><img src="/images/field2.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Green Field Consulting</h3><p>Shape a new product from concept to delivery.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/technicaldocs.html"><img src="/images/documentation.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Technical Documentation</h3><p>Clear documentation for teams, users and stakeholders.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/productmanagement.html"><img src="/images/project.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Product Management</h3><p>Align strategy, roadmap and delivery.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/cybersecurity.html"><img src="/images/code.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Cybersecurity</h3><p>Build with secure architecture and sound engineering practices.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a><a class="service-card" href="/services/appmanagement.html"><img src="/images/techpartner.jpg" alt="" width="600" height="360" loading="lazy"><div class="service-copy"><h3>Post-Launch App Management</h3><p>Keep your application secure, current and evolving.</p><span class="link-text">Explore service <span aria-hidden="true">↗</span></span></div></a></div></div></section>
+<section class="section about-section" id="about"><div class="wrap"><div class="section-heading"><h2>About vvsCode</h2></div><div class="about-layout"><div class="about-copy"><p>vvsCode is a Mobile and Web App development firm specializing in high-impact, robust Android and iOS applications. Our solutions are powered by Firebase and Supabase backends, providing secure and scalable data management and authentication. We utilize an array of AI development tools and agentic advisors to accelerate and refine our development efforts.</p><p>We follow Scrum Agile methodology, complemented by Kanban practices to foster team clarity, boost developer satisfaction, and minimize costly turnover. Leveraging industry-standard product management tools like Jira and Confluence, vvsCode ensures stakeholder alignment with a shared vision enabling efficient and budget-conscious delivery.</p><p>For more details and to explore how vvsCode solutions can help you integrate cutting-edge technology with confidence and elevate your business, reach out to us today.</p></div><figure class="founder"><img src="/images/jrc_about.jpg" alt="Justin Calhoun, Founder of vvsCode" width="400" height="400" loading="lazy"><figcaption><strong>Justin Calhoun</strong><span>Founder</span></figcaption></figure></div></div></section>
+<section class="section light-section contact-section" id="contact"><div class="wrap"><div class="section-heading"><h2>Contact</h2></div><div class="contact-layout"><div class="contact-intro"><h2>Let's get in touch and talk about your next project.</h2><p>Tell us what you're working on, where you want to go, and how vvsCode can help.</p><p class="contact-email">Prefer email? <a href="mailto:info@vvscode.net">info@vvscode.net</a></p><img src="/images/westcoast.jpg" alt="Southern California coastline" width="700" height="400" loading="lazy"></div><form id="contactForm" class="contact-form" novalidate>
+<div class="form-row"><label for="name">Name<input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></label><label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label></div>
+<label for="subject">Subject<input id="subject" name="subject" required maxlength="160" placeholder="What are you building?"></label>
+<label for="message">Message<textarea id="message" name="message" required maxlength="5000" rows="6" placeholder="Tell us a little about your project."></textarea></label>
+<div class="honeypot" aria-hidden="true"><label for="hp">Leave blank<input id="hp" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<p class="form-note">Your details will be used to respond to your inquiry.</p><button id="submitBtn" class="button primary" type="submit">Send message <span aria-hidden="true">↗</span></button><p id="alertMessage" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p><noscript><p>JavaScript is required to submit this form. Please enable it and try again.</p></noscript></form></div></div></section></main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/" aria-label="vvsCode home"><strong>vvs<span>Code</span></strong><small>Flawless Apps</small></a><p>© vvsCode. All Rights Reserved.</p><nav aria-label="Footer navigation"><a href="/demos/">Demos</a><a href="/services/">Services</a><a href="/contact/">Contact</a><a href="https://twitter.com/vvsCodedotnet">Updates ↗</a></nav></div></footer>
 </body>
 </html>
-
