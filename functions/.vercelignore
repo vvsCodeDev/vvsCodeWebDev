@@ -1,0 +1,9 @@
+# Never upload local secret files or Firebase deployment artifacts.
+.env*
+*.local
+*service-account*.json
+*serviceAccount*.json
+.vercel/
+node_modules/
+lib/
+src/

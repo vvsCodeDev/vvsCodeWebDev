@@ -8,3 +8,9 @@ typings/
 # Node.js dependency directory
 node_modules/
 *.local
+
+# Local deployment metadata and secret files
+.vercel/
+.env*
+*service-account*.json
+*serviceAccount*.json

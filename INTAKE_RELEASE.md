@@ -1,5 +1,7 @@
 # Contact intake release
 
+> **Deployment decision (December 31, 2026):** The Firebase Functions deployment below is retained as historical/fallback documentation. The active intake release plan is now [VERCEL_INTAKE_RELEASE.md](VERCEL_INTAKE_RELEASE.md), using the existing Firestore database with Vercel Functions. Do not deploy the two Firebase contact functions alongside the Vercel notification worker.
+
 The redesigned website was independently published in hosting-only PR #4 on December 31, 2026. This follow-up contains contact-specific server changes. It leaves every file in `public/` and the Hosting configuration unchanged, as well as product deployments and existing contact data.
 
 ## What changes

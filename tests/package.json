@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "test": "node site-smoke.cjs",
-    "test:contact": "npm --prefix ../functions run build && node --test contact-backend.test.cjs"
+    "test:contact": "npm --prefix ../functions run build && node --test contact-backend.test.cjs",
+    "test:contact:vercel": "node --test contact-vercel.test.mjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

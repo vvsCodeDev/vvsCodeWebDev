@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --omit=dev",
+  "buildCommand": "",
+  "outputDirectory": "vercel-public",
+  "functions": {
+    "api/*.mjs": { "maxDuration": 60, "installCommand": "npm ci --omit=dev" }
+  },
+  "crons": [
+    { "path": "/api/retry-contact", "schedule": "*/5 * * * *" }
+  ]
+}
