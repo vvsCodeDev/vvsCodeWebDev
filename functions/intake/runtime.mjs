@@ -2,6 +2,7 @@ import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { createHandlers } from './core.mjs';
 import { createFirestoreStore } from './firestore.mjs';
+import { sendMail } from './resend.mjs';
 
 const PROJECT = 'vvscodeweb-c0453';
 const APP_NAME = 'vvscode-intake-vercel';
@@ -24,23 +25,9 @@ function getStore() {
 function getConfig() {
   return {
     ipSalt: process.env.IP_SALT, cronSecret: process.env.CRON_SECRET,
-    sendGridApiKey: process.env.SENDGRID_API_KEY,
+    resendApiKey: process.env.RESEND_API_KEY,
     alertEmailTo: process.env.ALERT_EMAIL_TO, alertEmailFrom: process.env.ALERT_EMAIL_FROM
   };
-}
-
-async function sendMail(mail, apiKey) {
-  // Never log provider response bodies (they may include visitor content).
-  const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
-    method: 'POST', signal: AbortSignal.timeout(5000),
-    headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email: mail.to }] }],
-      from: { email: mail.from }, reply_to: { email: mail.replyTo }, subject: mail.subject,
-      content: [{ type: 'text/plain', value: mail.text }]
-    })
-  });
-  if (response.status !== 202) throw new Error('Email provider did not accept notification');
 }
 
 export const handlers = createHandlers({ getStore, getConfig, sendMail });

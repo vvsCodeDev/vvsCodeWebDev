@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createHmac } from 'node:crypto';
 import { createHandlers, MAX_PER_DAY, WINDOW_MS, LEASE_MS } from '../functions/intake/core.mjs';
 import { createFirestoreStore } from '../functions/intake/firestore.mjs';
+import { notificationFailureCode, sendMail, ResendDeliveryError } from '../functions/intake/resend.mjs';
 
 const valid = { name: ' Test User ', email: 'test@example.invalid', subject: ' Test inquiry ', message: ' Test message\nSecond line ' };
 const origin = 'https://vvscode.net';
@@ -73,21 +74,22 @@ function setup() {
     }
   };
   const store = createFirestoreStore(db, fieldValue);
-  const config = { ipSalt: salt, cronSecret, sendGridApiKey: 'test-api-key',
+  const config = { ipSalt: salt, cronSecret, resendApiKey: 're_test_key',
     alertEmailTo: 'recipient@example.invalid', alertEmailFrom: 'sender@example.invalid' };
   const handlers = createHandlers({
     getStore: () => store,
     getConfig: () => config,
     now: () => time,
     logger: { error: (...args) => errors.push(args.join(' ')) },
-    sendMail: async message => {
+    sendMail: async (message, _apiKey, reference) => {
       if (mailStarted) {
         mailStarted();
         await new Promise(resolve => { releaseMail = resolve; });
         mailStarted = undefined;
       }
-      if (failMail) throw new Error('mail provider unavailable');
-      sent.push(message);
+      if (failMail) throw failMail instanceof Error ? failMail : new Error('mail provider unavailable');
+      sent.push({ ...message, reference });
+      return '49a3999c-0ce1-4ea6-ab68-afcd6dc2e794';
     }
   });
   const request = (opts = {}) => {
@@ -223,7 +225,7 @@ test('worker rejects absent/invalid credentials and wrong method', async () => {
 test('missing email configuration preserves pending inquiry', async () => {
   const s = setup();
   const id = await s.submit();
-  s.config.sendGridApiKey = undefined;
+  s.config.resendApiKey = undefined;
   assert.equal((await s.retry()).status, 503);
   assert.equal(s.message(id).notificationAttempts, 0);
   assert.equal(s.sent.length, 0);
@@ -236,6 +238,7 @@ test('worker delivers plain text with reply-to and records acceptance without re
   assert.equal(s.sent.length, 1);
   const mail = s.sent[0];
   assert.equal(mail.replyTo, valid.email);
+  assert.equal(mail.reference, id);
   assert.equal(mail.to, 'recipient@example.invalid');
   assert.equal(mail.from, 'sender@example.invalid');
   assert.equal(mail.subject, 'Contact: Test inquiry');
@@ -243,6 +246,8 @@ test('worker delivers plain text with reply-to and records acceptance without re
   assert(mail.text.includes(id));
   assert.equal(mail.html, undefined);
   assert.equal(s.message(id).status, 'notification_sent');
+  assert.equal(s.message(id).notificationProvider, 'resend');
+  assert.equal(s.message(id).notificationProviderId, '49a3999c-0ce1-4ea6-ab68-afcd6dc2e794');
   assert.equal(s.message(id).nextAttemptAt, undefined);
   await s.retry();
   assert.equal(s.sent.length, 1);
@@ -251,10 +256,12 @@ test('worker delivers plain text with reply-to and records acceptance without re
 test('provider failure preserves and backs off inquiry; later run succeeds', async () => {
   const s = setup();
   const id = await s.submit();
-  s.setFailMail(true);
+  s.setFailMail(new ResendDeliveryError('resend_http_403_domain_not_verified'));
   assert.equal((await s.retry()).status, 200);
   assert.equal(s.message(id).status, 'received');
   assert.equal(s.message(id).notificationAttempts, 1);
+  assert.equal(s.message(id).lastNotificationErrorCode, 'resend_http_403_domain_not_verified');
+  assert(s.errors.join(' ').includes('resend_http_403_domain_not_verified'));
   assert.equal(s.message(id).nextAttemptAt, start + 5 * 60 * 1000);
   assert(!s.errors.join(' ').includes(valid.email));
   s.setFailMail(false);
@@ -264,6 +271,7 @@ test('provider failure preserves and backs off inquiry; later run succeeds', asy
   await s.retry();
   assert.equal(s.sent.length, 1);
   assert.equal(s.message(id).status, 'notification_sent');
+  assert.equal(s.message(id).lastNotificationErrorCode, undefined);
 });
 
 test('overlapping workers do not send twice while a lease is active', async () => {
@@ -304,4 +312,86 @@ test('worker skips invalid and honeypot records; prunes only expired IP counters
   assert.equal(s.message('bot').status, 'invalid');
   assert(!s.records.has('contactRateLimits/expired'));
   assert(s.records.has('contactRateLimits/fresh'));
+});
+
+const sampleMail = { to: 'recipient@example.invalid', from: 'sender@example.invalid',
+  replyTo: 'visitor@example.invalid', subject: 'Test inquiry', text: 'Private visitor content' };
+const providerId = '49a3999c-0ce1-4ea6-ab68-afcd6dc2e794';
+
+test('Resend submits plain text with reply-to and an idempotency key, then returns the provider reference', async () => {
+  const keys = [];
+  const transport = async (url, opts) => {
+    assert.equal(url, 'https://api.resend.com/emails');
+    assert.equal(opts.method, 'POST');
+    assert.equal(opts.redirect, 'error');
+    assert.equal(opts.headers.Authorization, 'Bearer re_test_key');
+    assert.match(opts.headers['Idempotency-Key'], /^vvscode-intake\/[0-9a-f]{64}$/);
+    keys.push(opts.headers['Idempotency-Key']);
+    assert.deepEqual(JSON.parse(opts.body), {
+      from: sampleMail.from, to: [sampleMail.to], reply_to: sampleMail.replyTo,
+      subject: sampleMail.subject, text: sampleMail.text
+    });
+    return Response.json({ id: providerId });
+  };
+  assert.equal(await sendMail(sampleMail, 're_test_key', 'doc-a', transport), providerId);
+  await sendMail(sampleMail, 're_test_key', 'doc-a', transport);
+  await sendMail(sampleMail, 're_test_key', 'doc-b', transport);
+  assert.equal(keys[0], keys[1]);
+  assert.notEqual(keys[0], keys[2]);
+});
+
+test('Resend never marks a response with no valid provider ID as accepted', async () => {
+  for (const result of [{}, { id: 'visitor@example.invalid' }, { id: 42 }]) {
+    await assert.rejects(sendMail(sampleMail, 're_test_key', 'doc-a', async () => Response.json(result)),
+      e => notificationFailureCode(e) === 'resend_invalid_acceptance');
+  }
+});
+
+test('Resend rejection reasons are allow-listed without exposing provider response or visitor details', async () => {
+  for (const [status, name, message, code] of [
+    [403, 'validation_error', 'The notify.example.invalid domain is not verified', 'resend_http_403_domain_not_verified'],
+    [401, 'validation_error', 'API key is invalid', 'resend_http_401_validation_error'],
+    [403, 'suspended_api_key', 'Account is suspended', 'resend_http_403_suspended_api_key'],
+    [429, 'daily_quota_exceeded', 'Exceeded daily sending quota', 'resend_http_429_daily_quota_exceeded'],
+    [429, 'monthly_quota_exceeded', 'Exceeded monthly sending quota', 'resend_http_429_monthly_quota_exceeded'],
+    [409, 'invalid_idempotent_request', 'Idempotency key conflict', 'resend_http_409_invalid_idempotent_request'],
+    [500, 'visitor@example.invalid', 'Private visitor content', 'resend_http_500']
+  ]) {
+    await assert.rejects(sendMail(sampleMail, 're_test_key', 'doc-a', async () =>
+      Response.json({ name, message: message + ' visitor@example.invalid' }, { status })), error => {
+      assert.equal(notificationFailureCode(error), code);
+      assert(!JSON.stringify(error).includes('visitor@example.invalid'));
+      assert(!error.message.includes(message));
+      return true;
+    });
+  }
+});
+
+test('Resend malformed and oversized response bodies fall back to HTTP status only', async () => {
+  for (const body of ['not JSON visitor@example.invalid', 'a'.repeat(17000)]) {
+    await assert.rejects(sendMail(sampleMail, 're_test_key', 'doc-a', async () => new Response(body, { status: 500 })),
+      e => notificationFailureCode(e) === 'resend_http_500');
+  }
+});
+
+test('Resend rejects invalid key formats without a request, and classifies network and timeout errors safely', async () => {
+  await assert.rejects(sendMail(sampleMail, 'Bearer re_test_key', 'doc-a', async () => { assert.fail('must not send'); }),
+    e => notificationFailureCode(e) === 'resend_key_format');
+  await assert.rejects(sendMail(sampleMail, 're_test_key', '', async () => { assert.fail('must not send'); }),
+    e => notificationFailureCode(e) === 'resend_invalid_reference');
+  await assert.rejects(sendMail(sampleMail, 're_test_key', 'doc-a', async () => { throw new Error('Private visitor content'); }),
+    e => notificationFailureCode(e) === 'resend_network_error' && !e.message.includes('Private visitor content'));
+  await assert.rejects(sendMail(sampleMail, 're_test_key', 'doc-a', async () => { throw new DOMException('private detail', 'TimeoutError'); }),
+    e => notificationFailureCode(e) === 'resend_timeout');
+  assert.equal(notificationFailureCode(new Error('resend_http_401_validation_error')), 'notification_unknown');
+});
+
+test('unknown delivery errors persist only an allow-listed generic code and never log the error message', async () => {
+  const s = setup();
+  const id = await s.submit();
+  s.setFailMail(new Error('visitor@example.invalid re_test_key'));
+  await s.retry();
+  assert.equal(s.message(id).lastNotificationErrorCode, 'notification_unknown');
+  assert(!s.errors.join(' ').includes('visitor@example.invalid'));
+  assert(!s.errors.join(' ').includes('re_test_key'));
 });

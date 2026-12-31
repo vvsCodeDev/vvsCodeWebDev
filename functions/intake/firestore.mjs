@@ -1,4 +1,5 @@
 import { WINDOW_MS, MAX_PER_IP, MAX_PER_DAY, LEASE_MS } from './core.mjs';
+import { validProviderId } from './resend.mjs';
 
 // Inject FieldValue operations so storage transactions can be tested without a live project.
 export function createFirestoreStore(db, fieldValue) {
@@ -58,11 +59,14 @@ export function createFirestoreStore(db, fieldValue) {
         if (!data || data.notificationLease !== token || data.status !== 'received') return false;
         const fields = { notificationLease: fieldValue.delete() };
         if (outcome.kind === 'sent') {
-          Object.assign(fields, { status: 'notification_sent', notifiedAt: fieldValue.serverTimestamp(), nextAttemptAt: fieldValue.delete() });
+          Object.assign(fields, { status: 'notification_sent', notifiedAt: fieldValue.serverTimestamp(), nextAttemptAt: fieldValue.delete(), lastNotificationErrorCode: fieldValue.delete() });
+          if (validProviderId(outcome.providerId)) {
+            Object.assign(fields, { notificationProvider: 'resend', notificationProviderId: outcome.providerId });
+          }
         } else if (outcome.kind === 'invalid') {
           Object.assign(fields, { status: 'invalid', nextAttemptAt: fieldValue.delete() });
         } else {
-          Object.assign(fields, { nextAttemptAt: now + outcome.delay });
+          Object.assign(fields, { nextAttemptAt: now + outcome.delay, lastNotificationErrorCode: outcome.code || 'notification_unknown' });
         }
         tx.update(ref, fields);
         return true;

@@ -1,5 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
+import { notificationFailureCode } from './resend.mjs';
 
 export const WINDOW_MS = 10 * 60 * 1000;
 export const MAX_PER_IP = 5;
@@ -123,7 +124,7 @@ export function createHandlers({ getStore, getConfig, sendMail, now = Date.now, 
     const config = getConfig();
     if (!authorized(request, config.cronSecret)) return json({ error: 'Unauthorized' }, 401);
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405, { Allow: 'GET' });
-    if (!config.sendGridApiKey || !cleanInput({ name: 'x', email: config.alertEmailTo, subject: 'x', message: 'x' }) ||
+    if (!config.resendApiKey || !cleanInput({ name: 'x', email: config.alertEmailTo, subject: 'x', message: 'x' }) ||
         !cleanInput({ name: 'x', email: config.alertEmailFrom, subject: 'x', message: 'x' })) {
       logger.error('Contact email configuration unavailable');
       return json({ error: 'Service unavailable' }, 503);
@@ -145,15 +146,17 @@ export function createHandlers({ getStore, getConfig, sendMail, now = Date.now, 
           'Email: ' + input.email, 'Subject: ' + input.subject, '', input.message,
           '', 'Reference: ' + id
         ].join('\n');
+        let providerId;
         try {
-          await sendMail({ to: config.alertEmailTo, from: config.alertEmailFrom,
-            replyTo: input.email, subject: 'Contact: ' + input.subject, text }, config.sendGridApiKey);
-        } catch {
-          logger.error('Contact notification attempt failed', id);
-          await store.finish(id, token, { kind: 'retry', delay: retryDelay(claimed.notificationAttempts) }, now());
+          providerId = await sendMail({ to: config.alertEmailTo, from: config.alertEmailFrom,
+            replyTo: input.email, subject: 'Contact: ' + input.subject, text }, config.resendApiKey, id);
+        } catch (error) {
+          const code = notificationFailureCode(error);
+          logger.error('Contact notification attempt failed', id, code);
+          await store.finish(id, token, { kind: 'retry', delay: retryDelay(claimed.notificationAttempts), code }, now());
           return 'retry';
         }
-        await store.finish(id, token, { kind: 'sent' }, now());
+        await store.finish(id, token, { kind: 'sent', providerId }, now());
         return 'sent';
       }));
       const failed = results.some(result => result.status === 'rejected');
