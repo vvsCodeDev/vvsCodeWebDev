@@ -4,7 +4,7 @@
   if (!form) return;
   const status = document.getElementById("alertMessage");
   const button = document.getElementById("submitBtn");
-  const endpoint = "https://us-west1-vvscodeweb-c0453.cloudfunctions.net/contactForm";
+  const endpoint = "https://vvscode-intake.vercel.app/api/contact";
   const initialLabel = button.textContent;
   let busy = false;
 

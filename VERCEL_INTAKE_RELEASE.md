@@ -8,7 +8,7 @@ The Vercel Node.js endpoint persists contact data and queues the notification at
 
 The endpoint restricts browser origins to the public site, checks JSON/raw byte length and field lengths, silently discards honeypot submissions, derives an HMAC from the platform-resolved IP (not a submitted IP), and caps accepted inquiries at five per IP per ten minutes and 250 globally per UTC day. The global cap is deliberately conservative for the free database. This cap limits accepted writes, not every billable Vercel invocation or Firestore read; enforce edge abuse controls and monitor Vercel usage/Firestore quotas. No visitor content or raw IP is emitted by application logs. The Firestore browser rules must deny direct access to both contact collections.
 
-The active public form still targets its previous Firebase URL. **Do not change that endpoint or deploy the frontend until the new, owned Vercel production URL and inbox delivery are verified.** Never guess a domain; visitors' contact information must not be sent to a deployment owned by someone else.
+The verified stable production endpoint is `https://vvscode-intake.vercel.app/api/contact`, owned by the existing vvsCode Vercel project. The frontend in this repository now targets that endpoint, with a versioned script URL to avoid previously cached JavaScript. Firebase Hosting still requires a separate release. **Confirm actual inbox arrival and the live security responses before deploying hosting.** Never guess a domain; visitors' contact information must not be sent to a deployment owned by someone else.
 
 ## 1. Verify the repository
 
@@ -51,10 +51,10 @@ Deploy the project on the existing Vercel account. Verify the production alias/d
 
 ## 4. Controlled smoke test, then switch the existing form
 
-Use the actual verified Vercel production alias from the dashboard in place of the placeholder below. Never use a guessed alias. Preflight and wrong-origin tests do not store anything:
+The stable production alias was verified by Vercel CLI inspection on December 31, 2026. A controlled POST returned HTTP 200 and its returned document was verified in the intended Firestore project. After replacing SendGrid with Resend, the record reached `notification_sent` and the owner confirmed Resend's Delivered event. That event establishes acceptance by the recipient mail server, not inbox placement. Confirm inbox arrival separately. Preflight and wrong-origin tests do not store anything:
 
 ```sh
-INTAKE_URL='https://YOUR-VERIFIED-PRODUCTION-ALIAS/api/contact'
+INTAKE_URL='https://vvscode-intake.vercel.app/api/contact'
 curl -i -X OPTIONS "$INTAKE_URL" \
   -H 'Origin: https://vvscode.net' \
   -H 'Access-Control-Request-Method: POST' \
@@ -68,9 +68,11 @@ Expect 204 from preflight (including allowed origin) and 403 for the other origi
 
 With owner approval, send one clearly marked real test submission from an allowed origin (include the owner's controlled reply-to so reply can be verified). Inspect its Firestore record by the returned message ID, confirm the notification worker processes it within a scheduled run, confirm `notification_sent` and actual inbox arrival; the provider ID is available as notificationProviderId and the provider as notificationProvider. If delivery is still pending, inspect lastNotificationErrorCode (only fixed codes, no email addresses or raw provider response), notificationAttempts and nextAttemptAt. The pre-existing test record remains queued and will retry using Resend after deployment; do not submit it again just to trigger a retry. Test retry by simulated provider failure in a non-production environment; the offline suite already covers that logic. Check the client IP header and hashed storage, and ensure browser clients cannot read/write the records directly.
 
-After the verified production URL is known, replace only the `endpoint` constant in `public/assets/contact.js` with the full verified HTTPS API URL, review/commit the one-line change and deploy hosting:
+The `endpoint` constant in `public/assets/contact.js`, the browser smoke test mock, and the contact page's script cache-busting query have been updated to the verified production API. Once the live security responses and actual inbox delivery are confirmed, pull the reviewed change and deploy hosting:
 
 ```sh
+git switch main
+git pull --ff-only origin main
 npx -y firebase-tools@latest deploy --only hosting --project vvscodeweb-c0453
 ```
 
